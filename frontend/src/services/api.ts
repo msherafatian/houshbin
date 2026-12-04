@@ -1,0 +1,43 @@
+import type {
+  OverviewResponse,
+  IntegrityResponse,
+  ModelsResponse,
+  OutcomesResponse,
+} from '../types'
+
+const API_BASE = '/api/v1'
+
+async function request<T>(
+  endpoint: string
+): Promise<T> {
+  const response = await fetch(
+    `${API_BASE}/${endpoint}`,
+    {
+      headers: {
+        Accept: 'application/json',
+      },
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `API request failed: ${response.status}`
+    )
+  }
+
+  return response.json() as Promise<T>
+}
+
+export const api = {
+  overview: () =>
+    request<OverviewResponse>('overview'),
+
+  integrity: () =>
+    request<IntegrityResponse>('integrity'),
+
+  models: () =>
+    request<ModelsResponse>('models'),
+
+  outcomes: () =>
+    request<OutcomesResponse>('outcomes'),
+}

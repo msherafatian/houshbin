@@ -1,0 +1,38 @@
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from 'react-router-dom'
+
+import Layout from './components/Layout'
+import Overview from './pages/Overview'
+import './App.css'
+
+function PendingPage({ title }: { title: string }) {
+  return (
+    <section className="panel">
+      <div className="eyebrow">HOUSHBIN RESEARCH</div>
+      <h1>{title}</h1>
+      <p>This research module is under development.</p>
+    </section>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          <Route path="/datasets" element={<PendingPage title="Datasets" />} />
+          <Route path="/integrity" element={<PendingPage title="Data integrity" />} />
+          <Route path="/outcomes" element={<PendingPage title="Refractive outcomes" />} />
+          <Route path="/models" element={<PendingPage title="AI laboratory" />} />
+          <Route path="/experiments" element={<PendingPage title="Scientific experiments" />} />
+          <Route path="/contribute" element={<PendingPage title="Contribute data" />} />
+          <Route path="*" element={<PendingPage title="Page not found" />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
+  )
+}
