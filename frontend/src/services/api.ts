@@ -1,5 +1,6 @@
 import type {
   OverviewResponse,
+  ExperimentsResponse,
   IntegrityResponse,
   ModelsResponse,
   OutcomesResponse,
@@ -30,6 +31,9 @@ async function request<T>(
 }
 
 export const api = {
+  experiments: () =>
+    request<ExperimentsResponse>('experiments'),
+
   overview: () =>
     request<OverviewResponse>('overview'),
 

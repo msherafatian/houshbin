@@ -87,3 +87,22 @@ export interface Dataset {
 export interface DatasetsResponse {
   datasets: Dataset[]
 }
+
+export interface Experiment {
+  experiment_id: string
+  experiment_code: string
+  dataset_name: string
+  mapping_version: string
+  observation_count: number
+  target_description: string | null
+  cv_folds: number
+  cv_repeats: number
+  software_versions: Record<string, unknown>
+  patient_independence_verified: boolean
+  clinical_use: boolean
+  model_configurations: number
+}
+
+export interface ExperimentsResponse {
+  experiments: Experiment[]
+}

@@ -6,6 +6,7 @@ import {
 
 import Layout from './components/Layout'
 import Overview from './pages/Overview'
+import Experiments from './pages/Experiments'
 import Models from './pages/Models'
 import Outcomes from './pages/Outcomes'
 import Integrity from './pages/Integrity'
@@ -32,7 +33,7 @@ export default function App() {
           <Route path="/integrity" element={<Integrity />} />
           <Route path="/outcomes" element={<Outcomes />} />
           <Route path="/models" element={<Models />} />
-          <Route path="/experiments" element={<PendingPage title="Scientific experiments" />} />
+          <Route path="/experiments" element={<Experiments />} />
           <Route path="/contribute" element={<PendingPage title="Contribute data" />} />
           <Route path="*" element={<PendingPage title="Page not found" />} />
         </Routes>
