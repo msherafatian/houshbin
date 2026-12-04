@@ -160,8 +160,9 @@ with psycopg.connect("dbname=houshbin") as conn:
             ON e.experiment_id = r.experiment_id
         LEFT JOIN ml.metrics m
             ON m.model_run_id = r.model_run_id
-        WHERE e.experiment_code = 'smile_baseline_v1'
-          AND LOWER(r.algorithm) LIKE '%ridge%'
+        WHERE e.experiment_code = 'smile-baseline-v1'
+          AND r.algorithm = 'Ridge'
+          AND r.feature_set = 'default'
         GROUP BY r.model_run_id, e.experiment_id
         """
     ).fetchall()
