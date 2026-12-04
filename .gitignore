@@ -91,3 +91,8 @@ secrets.json
 
 # Application logs
 *.log
+
+# Playwright generated files
+playwright-report/
+test-results/
+playwright/.cache/
