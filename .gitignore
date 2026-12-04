@@ -96,3 +96,8 @@ secrets.json
 playwright-report/
 test-results/
 playwright/.cache/
+
+.venv-vercel/
+
+.deploy-vercel/
+.vercel/

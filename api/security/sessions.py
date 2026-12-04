@@ -1,3 +1,5 @@
+from api.database import connect_database
+
 import os
 import hashlib
 import secrets
@@ -24,11 +26,7 @@ DUMMY_HASH = password_hasher.hash(
 
 @contextmanager
 def identity_connection():
-    with psycopg.connect(
-        DATABASE_URL,
-        row_factory=dict_row,
-        connect_timeout=5,
-    ) as connection:
+    with connect_database() as connection:
         yield connection
 
 

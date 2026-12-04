@@ -1,0 +1,11 @@
+.env
+.env.*
+.git
+.vercel
+__pycache__
+*.pyc
+*.pem
+*.key
+*.dump
+*.csv
+*.log

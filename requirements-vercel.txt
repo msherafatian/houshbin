@@ -1,0 +1,10 @@
+fastapi==0.165.1
+psycopg[binary]==3.3.9
+certifi==2026.11.20
+pwdlib[argon2]==0.4.2
+python-multipart==0.0.34
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+joblib==1.6.0
