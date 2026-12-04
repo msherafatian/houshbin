@@ -947,3 +947,92 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* HOUSHBIN AI laboratory */
+
+.ai-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ai-panel {
+  margin-bottom: 20px;
+}
+
+.metric-selector {
+  display: flex;
+  padding: 4px;
+  background: #edf2f5;
+  border-radius: 8px;
+  gap: 3px;
+}
+
+.metric-selector button {
+  background: transparent;
+  border: none;
+  color: #58717e;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+}
+
+.metric-selector button.active {
+  background: white;
+  color: #168a91;
+  box-shadow: 0 1px 4px #173b4810;
+}
+
+.detail-button {
+  border: 1px solid #d6e5e7;
+  background: #f0f7f7;
+  color: #176f78;
+  border-radius: 5px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.detail-button:hover {
+  background: #dceeee;
+}
+
+.negative-metric {
+  color: #a64d47;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-details {
+  border-top: 3px solid #168a91;
+}
+
+.model-details h3 {
+  font-size: 15px;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.feature-tags span {
+  background: #edf5f5;
+  color: #176f78;
+  border: 1px solid #dcebea;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.model-identifier {
+  font-family: monospace;
+  overflow-wrap: anywhere;
+  font-size: 11px !important;
+  margin-bottom: 0;
+}
+
+@media (max-width: 1200px) {
+  .ai-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
