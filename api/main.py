@@ -84,3 +84,6 @@ app.include_router(models.router)
 
 from api.routes import contributions
 app.include_router(contributions.router)
+
+from api.routes import predictions
+app.include_router(predictions.router)

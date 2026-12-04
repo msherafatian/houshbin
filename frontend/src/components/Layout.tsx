@@ -20,6 +20,7 @@ const navigation = [
   { label: 'AI laboratory', path: '/models', icon: Brain },
   { label: 'Experiments', path: '/experiments', icon: FlaskConical },
   { label: 'Contribute', path: '/contribute', icon: UploadCloud },
+  { label: 'Predict', path: '/predict', icon: Activity },
 ]
 
 export default function Layout({

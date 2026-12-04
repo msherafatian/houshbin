@@ -1,3 +1,4 @@
+import Predict from './pages/Predict'
 import {
   BrowserRouter,
   Routes,
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/experiments" element={<Experiments />} />
           <Route path="/contribute" element={<Contribute />} />
           <Route path="*" element={<PendingPage title="Page not found" />} />
+        <Route path="/predict" element={<Predict />} />
         </Routes>
       </Layout>
     </BrowserRouter>
