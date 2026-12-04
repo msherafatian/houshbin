@@ -273,3 +273,20 @@ test('Sidebar navigation opens prediction laboratory', async ({ page }) => {
     })
   ).toBeVisible()
 })
+
+// Authenticated research testing
+test.beforeEach(async ({ context }) => {
+  const token = process.env.HOUSHBIN_TEST_SESSION
+
+  if (!token) {
+    throw new Error('Test session required.')
+  }
+
+  await context.addCookies([{
+    name: 'houshbin_session',
+    value: token,
+    url: 'http://127.0.0.1:5173',
+    httpOnly: true,
+    sameSite: 'Strict',
+  }])
+})

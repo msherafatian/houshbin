@@ -61,7 +61,15 @@ export default function Layout({
               <span>{label}</span>
             </NavLink>
           ))}
+        
+        <NavLink
+          to="/login"
+          className="account-navigation"
+        >
+          <span>Account / Sign in</span>
+        </NavLink>
         </nav>
+        
 
         <div className="sidebar-footer">
           <a

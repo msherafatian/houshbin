@@ -1,3 +1,6 @@
+from fastapi import Depends
+from api.routes.auth import require_admin, require_origin
+
 import hashlib
 import math
 
@@ -135,7 +138,7 @@ def model_information():
         )
 
 
-@router.post("/smile")
+@router.post("/smile", dependencies=[Depends(require_admin), Depends(require_origin)])
 def predict_smile(request: PredictionInput):
     try:
         bundle = load_model()

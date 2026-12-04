@@ -87,3 +87,8 @@ app.include_router(contributions.router)
 
 from api.routes import predictions
 app.include_router(predictions.router)
+
+# Authentication and identity management
+from api.routes import auth
+
+app.include_router(auth.router)

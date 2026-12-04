@@ -1,3 +1,6 @@
+import { AuthProvider } from './auth/AuthContext'
+import RequireAdmin from './auth/RequireAdmin'
+import Login from './pages/Login'
 import { lazy, Suspense } from 'react'
 import {
   BrowserRouter,
@@ -40,22 +43,23 @@ function NotFound() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter><AuthProvider>
       <Layout>
         <Suspense fallback={<ModuleLoading />}>
           <Routes>
+<Route path="/login" element={<Login />} />
             <Route path="/" element={<Overview />} />
             <Route path="/datasets" element={<Datasets />} />
             <Route path="/integrity" element={<Integrity />} />
             <Route path="/outcomes" element={<Outcomes />} />
             <Route path="/models" element={<Models />} />
             <Route path="/experiments" element={<Experiments />} />
-            <Route path="/contribute" element={<Contribute />} />
-            <Route path="/predict" element={<Predict />} />
+            <Route path="/contribute" element={<RequireAdmin><Contribute /></RequireAdmin>} />
+            <Route path="/predict" element={<RequireAdmin><Predict /></RequireAdmin>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </Layout>
-    </BrowserRouter>
+    </AuthProvider></BrowserRouter>
   )
 }

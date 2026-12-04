@@ -1,3 +1,6 @@
+from fastapi import Depends
+from api.routes.auth import require_admin, require_origin
+
 import csv
 import io
 import math
@@ -155,7 +158,7 @@ def download_template(example: bool = False):
     )
 
 
-@router.post("/validate")
+@router.post("/validate", dependencies=[Depends(require_admin), Depends(require_origin)])
 async def validate_contribution(
     file: UploadFile = File(...),
     synthetic_confirmed: bool = Form(False),

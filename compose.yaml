@@ -1,0 +1,59 @@
+name: houshbin
+
+services:
+
+  database:
+    image: postgres:18
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: houshbin
+      POSTGRES_USER: houshbin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password required}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U houshbin -d houshbin"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.backend
+
+    restart: unless-stopped
+
+    environment:
+      HOUSHBIN_DATABASE_URL: "postgresql://houshbin_app:${APP_DATABASE_PASSWORD}@database:5432/houshbin"
+      HOUSHBIN_ENV: development
+      HOUSHBIN_PUBLIC_ORIGIN: http://127.0.0.1:8080
+
+    volumes:
+      - ./models/artifacts:/app/models/artifacts:ro
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    expose:
+      - "8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.frontend
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

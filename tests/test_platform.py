@@ -6,7 +6,20 @@ from fastapi.testclient import TestClient
 from api.main import app
 
 
+import os
+
 client = TestClient(app)
+
+test_session = os.environ.get("HOUSHBIN_TEST_SESSION")
+
+if not test_session:
+    raise RuntimeError("Test session required.")
+
+client.cookies.set("houshbin_session", test_session)
+client.headers.update({
+    "Origin": "http://127.0.0.1:5173"
+})
+
 
 
 @pytest.mark.parametrize(
