@@ -208,7 +208,7 @@ export default function Overview() {
           <p>Research record assessment</p>
 
           <div className="chart-area">
-            <ResponsiveContainer width="100%" height={230}>
+            <ResponsiveContainer width="100%" height={190}>
               <PieChart>
                 <Pie
                   data={assessments}
@@ -250,7 +250,7 @@ export default function Overview() {
           <h2>Refractive outcomes</h2>
           <p>Observed mean spherical equivalent (D)</p>
 
-          <ResponsiveContainer width="100%" height={270}>
+          <ResponsiveContainer width="100%" height={230}>
             <BarChart data={outcomeChart}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="name" fontSize={12} />
@@ -271,7 +271,7 @@ export default function Overview() {
         <h2>AI laboratory</h2>
         <p>Six lowest observed mean absolute errors (D)</p>
 
-        <ResponsiveContainer width="100%" height={330}>
+        <ResponsiveContainer width="100%" height={260}>
           <BarChart
             data={modelChart}
             layout="vertical"

@@ -371,3 +371,67 @@ h1 {
     padding: 16px;
   }
 }
+
+/* Dashboard layout refinements */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.main-content {
+  max-width: 1800px;
+  padding: 24px;
+}
+
+.stats-grid {
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  padding: 16px;
+  gap: 6px;
+}
+
+.stat-card strong {
+  font-size: 28px;
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 2px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.chart-grid {
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.page-heading h1 {
+  font-size: 28px;
+}
+
+@media (min-width: 1450px) {
+  .stats-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+}
