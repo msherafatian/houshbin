@@ -1,0 +1,19 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+
+  database:
+    logging: *default-logging
+
+  backend:
+    logging: *default-logging
+
+  frontend:
+    logging: *default-logging
+
+  gateway:
+    logging: *default-logging

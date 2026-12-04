@@ -1,0 +1,59 @@
+services:
+
+  database:
+    restart: unless-stopped
+
+  backend:
+    environment:
+      HOUSHBIN_ENV: production
+      HOUSHBIN_PUBLIC_ORIGIN: https://${HOUSHBIN_DOMAIN:?Domain required}
+      FORWARDED_ALLOW_IPS: "172.29.50.10"
+
+    restart: unless-stopped
+
+  frontend:
+    restart: unless-stopped
+
+    ports: !reset []
+
+    volumes:
+      - ./deployment/nginx.production.conf:/etc/nginx/conf.d/default.conf:ro
+
+    networks:
+      default:
+        ipv4_address: 172.29.50.10
+
+  gateway:
+    image: caddy:2-alpine
+
+    restart: unless-stopped
+
+    environment:
+      HOUSHBIN_DOMAIN: ${HOUSHBIN_DOMAIN:?Domain required}
+
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+    networks:
+      default:
+        ipv4_address: 172.29.50.20
+
+    depends_on:
+      - frontend
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.50.0/24
+
+volumes:
+  caddy_data:
+  caddy_config:

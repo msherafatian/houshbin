@@ -35,6 +35,30 @@ ALLOWED_ORIGIN = os.getenv(
 )
 
 
+if os.getenv("HOUSHBIN_ENV") == "production":
+    from urllib.parse import urlsplit
+
+    origin = urlsplit(ALLOWED_ORIGIN)
+
+    if (
+        origin.scheme != "https"
+        or not origin.hostname
+        or origin.username is not None
+        or origin.password is not None
+        or origin.path
+        or origin.query
+        or origin.fragment
+    ):
+        raise RuntimeError(
+            "Production requires a valid HTTPS origin."
+        )
+
+    if not SECURE_COOKIE:
+        raise RuntimeError(
+            "Production requires secure session cookies."
+        )
+
+
 class LoginRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
