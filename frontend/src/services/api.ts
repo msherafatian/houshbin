@@ -3,6 +3,7 @@ import type {
   IntegrityResponse,
   ModelsResponse,
   OutcomesResponse,
+  DatasetsResponse,
 } from '../types'
 
 const API_BASE = '/api/v1'
@@ -40,4 +41,7 @@ export const api = {
 
   outcomes: () =>
     request<OutcomesResponse>('outcomes'),
+
+  datasets: () =>
+    request<DatasetsResponse>('datasets'),
 }

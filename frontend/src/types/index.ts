@@ -73,3 +73,17 @@ export interface OutcomesResponse {
   patient_independence_verified: boolean
   research_only: boolean
 }
+
+export interface Dataset {
+  name: string
+  description: string | null
+  source_url: string | null
+  dataset_version: string | null
+  license: string | null
+  import_batches: number
+  imported_records: number
+}
+
+export interface DatasetsResponse {
+  datasets: Dataset[]
+}

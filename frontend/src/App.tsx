@@ -6,6 +6,7 @@ import {
 
 import Layout from './components/Layout'
 import Overview from './pages/Overview'
+import Datasets from './pages/Datasets'
 import './App.css'
 
 function PendingPage({ title }: { title: string }) {
@@ -24,7 +25,7 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Overview />} />
-          <Route path="/datasets" element={<PendingPage title="Datasets" />} />
+          <Route path="/datasets" element={<Datasets />} />
           <Route path="/integrity" element={<PendingPage title="Data integrity" />} />
           <Route path="/outcomes" element={<PendingPage title="Refractive outcomes" />} />
           <Route path="/models" element={<PendingPage title="AI laboratory" />} />
