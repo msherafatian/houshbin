@@ -81,3 +81,6 @@ from api.routes import research, models
 
 app.include_router(research.router)
 app.include_router(models.router)
+
+from api.routes import contributions
+app.include_router(contributions.router)
