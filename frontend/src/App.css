@@ -810,3 +810,140 @@ button:disabled {
     padding: 12px 6px;
   }
 }
+
+/* HOUSHBIN Vision */
+
+.cohort-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #eaf4f4;
+  border: 1px solid #d8e8e8;
+  border-radius: 9px;
+  padding: 16px 20px;
+  margin: 18px 0;
+  color: #176f78;
+}
+
+.cohort-banner > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cohort-banner > div span {
+  font-size: 12px;
+  color: #58717e;
+}
+
+.cohort-count {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.outcomes-panel {
+  margin-bottom: 20px;
+}
+
+.chart-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.chart-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #58717e;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chart-toggle input {
+  accent-color: #168a91;
+}
+
+.outcome-change-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.change-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.change-card > span {
+  font-size: 13px;
+  color: #687e89;
+}
+
+.change-card > strong {
+  font-size: 29px;
+  color: #176f78;
+  font-variant-numeric: tabular-nums;
+}
+
+.change-card > p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.interpretation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.interpretation-grid h3 {
+  font-size: 15px;
+  margin: 12px 0 8px;
+}
+
+.interpretation-grid p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.formula {
+  background: #edf5f5;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 13px;
+  text-align: center;
+  color: #176f78;
+}
+
+@media (max-width: 1000px) {
+  .interpretation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .cohort-banner {
+    flex-wrap: wrap;
+  }
+
+  .cohort-count {
+    margin-left: 0;
+  }
+
+  .chart-heading {
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+
+  .outcome-change-grid {
+    grid-template-columns: 1fr;
+  }
+}
