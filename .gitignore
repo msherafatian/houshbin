@@ -1,0 +1,93 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Research data
+data/raw/
+data/processed/
+data/external/
+*.csv
+*.xlsx
+*.parquet
+*.mat
+*.zip
+*.sql.gz
+*.dump
+
+# Model artifacts
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+mlruns/
+
+# Local documentation
+docs/image_samples.jpg
+
+# Operating system
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+.venv-ai/
+
+# Additional AI model artifacts
+*.safetensors
+*.ckpt
+*.h5
+*.pth.tar
+.cache/
+.huggingface/
+
+# Local credentials
+credentials.json
+secrets.json
+*.p12
+*.pfx
+
+# Database backups
+*.backup
+*.sqlite
+*.sqlite3
+
+# Application logs
+*.log
+
+# Additional AI model artifacts
+*.safetensors
+*.ckpt
+*.h5
+.cache/
+.huggingface/
+
+# Local credentials
+credentials.json
+secrets.json
+*.p12
+*.pfx
+
+# Database backups
+*.backup
+*.sqlite
+*.sqlite3
+
+# Application logs
+*.log
