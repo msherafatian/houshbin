@@ -1,0 +1,54 @@
+{
+  "experiment": "smile-baseline-v1",
+  "dataset": "ml.smile_preoperative_v1",
+  "validation_run_id": "8f747ae1-aae4-417d-87ee-a8e9d05ac396",
+  "mapping_version": "mendeley-smile-1.0.0",
+  "observations": 55,
+  "features": [
+    "age_years",
+    "pre_sphere_d",
+    "j0",
+    "j45",
+    "pre_iop_mmhg",
+    "pre_cct_um",
+    "pre_acd_mm",
+    "sex"
+  ],
+  "target": "4-year spherical equivalent",
+  "sklearn_version": "1.9.1",
+  "random_state": 42,
+  "cv_folds": 5,
+  "cv_repeats": 10,
+  "patient_independence_verified": false,
+  "clinical_use": false,
+  "results": [
+    {
+      "model": "Ridge",
+      "mae": 0.5262009330407291,
+      "mae_sd": 0.11297189777020435,
+      "rmse": 0.6340528057908557,
+      "r2": -0.1139179659836954
+    },
+    {
+      "model": "Random Forest",
+      "mae": 0.5305527256720793,
+      "mae_sd": 0.10440194921425118,
+      "rmse": 0.6477492343804429,
+      "r2": -0.1530936025513623
+    },
+    {
+      "model": "Gradient Boosting",
+      "mae": 0.5370966699517553,
+      "mae_sd": 0.09949345778303845,
+      "rmse": 0.664398387393311,
+      "r2": -0.24127729268391188
+    },
+    {
+      "model": "Dummy",
+      "mae": 0.5410537190082644,
+      "mae_sd": 0.11560336202428342,
+      "rmse": 0.6530744746863749,
+      "r2": -0.14645343183131712
+    }
+  ]
+}
