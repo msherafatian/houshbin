@@ -1,4 +1,4 @@
-import Predict from './pages/Predict'
+import { lazy, Suspense } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -6,21 +6,34 @@ import {
 } from 'react-router-dom'
 
 import Layout from './components/Layout'
-import Overview from './pages/Overview'
-import Contribute from './pages/Contribute'
-import Experiments from './pages/Experiments'
-import Models from './pages/Models'
-import Outcomes from './pages/Outcomes'
-import Integrity from './pages/Integrity'
-import Datasets from './pages/Datasets'
 import './App.css'
 
-function PendingPage({ title }: { title: string }) {
+const Overview = lazy(() => import('./pages/Overview'))
+const Datasets = lazy(() => import('./pages/Datasets'))
+const Integrity = lazy(() => import('./pages/Integrity'))
+const Outcomes = lazy(() => import('./pages/Outcomes'))
+const Models = lazy(() => import('./pages/Models'))
+const Experiments = lazy(() => import('./pages/Experiments'))
+const Contribute = lazy(() => import('./pages/Contribute'))
+const Predict = lazy(() => import('./pages/Predict'))
+
+function ModuleLoading() {
+  return (
+    <div className="module-loading" role="status">
+      <div className="module-spinner" />
+      <h2>Loading research module</h2>
+      <p>Preparing your HOUSHBIN workspace...</p>
+    </div>
+  )
+}
+
+function NotFound() {
   return (
     <section className="panel">
-      <div className="eyebrow">HOUSHBIN RESEARCH</div>
-      <h1>{title}</h1>
-      <p>This research module is under development.</p>
+      <p className="eyebrow">HOUSHBIN</p>
+      <h1>Page not found</h1>
+      <p>The requested research module does not exist.</p>
+      <a href="/">Return to overview</a>
     </section>
   )
 }
@@ -29,17 +42,19 @@ export default function App() {
   return (
     <BrowserRouter>
       <Layout>
-        <Routes>
-          <Route path="/" element={<Overview />} />
-          <Route path="/datasets" element={<Datasets />} />
-          <Route path="/integrity" element={<Integrity />} />
-          <Route path="/outcomes" element={<Outcomes />} />
-          <Route path="/models" element={<Models />} />
-          <Route path="/experiments" element={<Experiments />} />
-          <Route path="/contribute" element={<Contribute />} />
-          <Route path="*" element={<PendingPage title="Page not found" />} />
-        <Route path="/predict" element={<Predict />} />
-        </Routes>
+        <Suspense fallback={<ModuleLoading />}>
+          <Routes>
+            <Route path="/" element={<Overview />} />
+            <Route path="/datasets" element={<Datasets />} />
+            <Route path="/integrity" element={<Integrity />} />
+            <Route path="/outcomes" element={<Outcomes />} />
+            <Route path="/models" element={<Models />} />
+            <Route path="/experiments" element={<Experiments />} />
+            <Route path="/contribute" element={<Contribute />} />
+            <Route path="/predict" element={<Predict />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </Layout>
     </BrowserRouter>
   )
